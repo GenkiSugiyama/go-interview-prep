@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getEntries } from '../lib/cms'
+
+import SiteHeader from '../components/SiteHeader.vue'
+import HeroSection from '../components/HeroSection.vue'
+import CampaignBanner from '../components/CampaignBanner.vue'
+import ProductCard from '../components/ProductCard.vue'
+import FaqAccordion from '../components/FaqAccordion.vue'
+
+// 商品一覧（10 件まで表示するつもりで limit: 10 を指定している）
+const { items } = await getEntries({ contentType: 'product', limit: 10 })
+
+const faqItems = [
+  { question: '無料期間はありますか？', answer: '全プランで 30 日間無料でお試しいただけます。' },
+  { question: '途中でプランを変更できますか？', answer: 'いつでも変更できます。料金は日割りで計算します。' },
+  { question: '請求書払いはできますか？', answer: 'スタンダードプラン以上で対応しています。' },
+]
+---
+
+<BaseLayout title="トップ">
+  <SiteHeader client:load />
+  <main>
+    <HeroSection title="チームの仕事を、もっと速く。" lead="サンプル SaaS は、小さなチームから大きな組織まで使えるツールです。" client:load />
+
+    <CampaignBanner client:load />
+
+    <h2>料金プラン</h2>
+    <div class="product-list">
+      {
+        items.map((item) => (
+          <ProductCard
+            slug={String(item.fields.slug)}
+            name={String(item.fields.name)}
+            price={Number(item.fields.price)}
+            summary={String(item.fields.summary)}
+            client:load
+          />
+        ))
+      }
+    </div>
+
+    <FaqAccordion items={faqItems} client:load />
+  </main>
+</BaseLayout>
+
+<style>
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+</style>

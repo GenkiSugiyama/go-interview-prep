@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string
+  description?: string
+}
+
+const { title, description = 'Astro の練習用サンプルサイトです。' } = Astro.props
+
+// build.format: 'file' だと、ビルド時の pathname は /products/light.html や /index.html のようになる
+// .html を取り、トップページ（/index）は / に戻す
+const currentPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/'
+const canonicalUrl = new URL(currentPath, Astro.site)
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | サンプル SaaS</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.7;
+    color: #222;
+  }
+
+  main {
+    max-width: 960px;
+    padding: 0 16px 64px;
+    margin: 0 auto;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+/**
+ * 課題 2 の模範解答です（課題 1 の getAllProducts を使います）。
+ *
+ * 変えたところ:
+ * - HeroSection / ProductCard: props を表示するだけなので client:load を外した（HTML だけになる）
+ * - CampaignBanner: 画面幅の判定を CSS に移したので client:load を外した
+ * - FaqAccordion: クリックで開閉するので必要。ただしページ下部なので client:visible にした
+ * - SiteHeader: メニューの開閉があり、FV にあってすぐ操作されるので client:load のまま
+ * - 商品一覧: getEntries を直接呼ぶのをやめ、全件取得・型付け済みの getAllProducts を使う
+ */
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getAllProducts } from '../lib/product'
+
+import SiteHeader from '../components/SiteHeader.vue'
+import HeroSection from '../components/HeroSection.vue'
+import CampaignBanner from '../components/CampaignBanner.vue'
+import ProductCard from '../components/ProductCard.vue'
+import FaqAccordion from '../components/FaqAccordion.vue'
+
+const products = await getAllProducts()
+
+const faqItems = [
+  { question: '無料期間はありますか？', answer: '全プランで 30 日間無料でお試しいただけます。' },
+  { question: '途中でプランを変更できますか？', answer: 'いつでも変更できます。料金は日割りで計算します。' },
+  { question: '請求書払いはできますか？', answer: 'スタンダードプラン以上で対応しています。' },
+]
+---
+
+<BaseLayout title="トップ">
+  <SiteHeader client:load />
+  <main>
+    <HeroSection title="チームの仕事を、もっと速く。" lead="サンプル SaaS は、小さなチームから大きな組織まで使えるツールです。" />
+
+    <CampaignBanner />
+
+    <h2>料金プラン</h2>
+    <div class="product-list">
+      {
+        products.map((product) => (
+          <ProductCard slug={product.slug} name={product.name} price={product.price} summary={product.summary} />
+        ))
+      }
+    </div>
+
+    <FaqAccordion items={faqItems} client:visible />
+  </main>
+</BaseLayout>
+
+<style>
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+</style>
