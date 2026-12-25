@@ -1,0 +1,46 @@
+---
+/**
+ * 課題 1 で実装するファイルです。
+ * 商品ごとに /products/{slug} のページを生成します。
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.vue'
+import type { Product } from '../../lib/product'
+
+export async function getStaticPaths() {
+  // TODO: getAllProducts() で全商品を取得し、{ params, props } の配列を返す
+  return []
+}
+
+interface Props {
+  product: Product
+}
+
+const { product } = Astro.props
+---
+
+<BaseLayout title={product.name} description={product.summary}>
+  <SiteHeader client:load />
+  <main>
+    <h1>{product.name}</h1>
+    <p class="price">月額 {product.price.toLocaleString()} 円</p>
+    <p>{product.summary}</p>
+    {
+      product.features.length > 0 && (
+        <ul>
+          {product.features.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+      )
+    }
+    <p><a href="/">トップへ戻る</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .price {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+</style>

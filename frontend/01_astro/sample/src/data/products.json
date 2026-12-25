@@ -1,0 +1,71 @@
+[
+  {
+    "sys": { "id": "p001" },
+    "fields": {
+      "slug": "light",
+      "name": "ライトプラン",
+      "price": 1000,
+      "summary": "まずは小さく始めたいチーム向け。",
+      "features": ["ユーザー 10 名まで", "メールサポート"]
+    }
+  },
+  {
+    "sys": { "id": "p002" },
+    "fields": {
+      "slug": "standard",
+      "name": "スタンダードプラン",
+      "price": 3000,
+      "summary": "一番選ばれている定番のプラン。",
+      "features": ["ユーザー 50 名まで", "チャットサポート", "CSV 出力"]
+    }
+  },
+  {
+    "sys": { "id": "p003" },
+    "fields": {
+      "slug": "pro",
+      "name": "プロプラン",
+      "price": 8000,
+      "summary": "部門をまたいで使いたい組織向け。",
+      "features": ["ユーザー 200 名まで", "電話サポート", "API 連携"]
+    }
+  },
+  {
+    "sys": { "id": "p004" },
+    "fields": {
+      "name": "（下書き）新プラン",
+      "price": 5000,
+      "summary": "slug がまだ決まっていない下書き。",
+      "features": []
+    }
+  },
+  {
+    "sys": { "id": "p005" },
+    "fields": {
+      "slug": "enterprise",
+      "name": "エンタープライズプラン",
+      "price": 20000,
+      "summary": "大規模な組織向け。導入支援つき。",
+      "features": ["ユーザー無制限", "専任担当", "SSO"]
+    }
+  },
+  {
+    "sys": { "id": "p006" },
+    "fields": {
+      "slug": "education",
+      "name": "教育機関プラン",
+      "price": "1500",
+      "summary": "入力ミスで price が文字列になっているデータ。",
+      "features": ["ユーザー 100 名まで"]
+    }
+  },
+  {
+    "sys": { "id": "p007" },
+    "fields": {
+      "slug": "nonprofit",
+      "name": "非営利団体プラン",
+      "price": 0,
+      "summary": "非営利団体は無料で使えます。",
+      "features": ["ユーザー 30 名まで", "メールサポート"]
+    }
+  }
+]

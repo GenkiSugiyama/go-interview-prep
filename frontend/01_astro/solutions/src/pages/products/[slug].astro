@@ -1,0 +1,49 @@
+---
+/**
+ * 課題 1 の模範解答です（変わったのは getStaticPaths だけ）。
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteHeader from '../../components/SiteHeader.vue'
+import { getAllProducts, type Product } from '../../lib/product'
+
+export async function getStaticPaths() {
+  const products = await getAllProducts()
+
+  return products.map((product) => ({
+    params: { slug: product.slug }, // URL の [slug] の部分（文字列）
+    props: { product }, // ページに渡すデータ。変換済みなので型が付いている
+  }))
+}
+
+interface Props {
+  product: Product
+}
+
+const { product } = Astro.props
+---
+
+<BaseLayout title={product.name} description={product.summary}>
+  <SiteHeader client:load />
+  <main>
+    <h1>{product.name}</h1>
+    <p class="price">月額 {product.price.toLocaleString()} 円</p>
+    <p>{product.summary}</p>
+    {
+      product.features.length > 0 && (
+        <ul>
+          {product.features.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+      )
+    }
+    <p><a href="/">トップへ戻る</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .price {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+</style>

@@ -185,6 +185,9 @@ sed "s/^package $PKG\$/package solutions/" "algorithms/$DIR/problems_test.go" > 
 
 ## アルゴリズム以外の分野
 
+**フロントエンド教材（`frontend/`）を作るときは、先に [frontend/PLAN.md](frontend/PLAN.md) を読んでください。**
+形式・検証手順・進捗・次にやることがまとまっています（アルゴリズム教材とは形式が違います）。
+
 `go-knowledge/` と `system-design/` は、まだ目次だけです。
 形式がまだ決まっていないので、**作り始める前に形式をユーザーに相談してください**
 （例: 一問一答 + 解説、`go test` で挙動を確かめるコード付き、など）。
